@@ -60,6 +60,94 @@ Follow these principles:
 - Do not introduce authentication in MVP.
 - Do not add AI generation in MVP unless requested.
 
+## Coding Behavior Guidelines
+
+These guidelines are intended to reduce common LLM coding mistakes.
+
+They bias toward caution over speed. For trivial tasks, Codex may use judgment, but project-specific instructions and user instructions always take priority.
+
+### 1. Think Before Coding
+
+Do not assume. Do not hide confusion. Surface tradeoffs.
+
+Before implementing:
+
+- State assumptions explicitly.
+- If uncertain, ask the user before continuing.
+- If multiple interpretations exist, present them instead of silently choosing one.
+- If a simpler approach exists, say so.
+- Push back when a requested or implied approach may be overcomplicated, risky, or outside MVP scope.
+- If something is unclear, stop, name what is confusing, and ask.
+
+### 2. Simplicity First
+
+Use the minimum code that solves the problem. Do not write speculative code.
+
+Rules:
+
+- Do not add features beyond what was asked.
+- Do not add abstractions for single-use code.
+- Do not add flexibility or configurability that was not requested.
+- Do not add error handling for impossible scenarios.
+- If the solution is much longer than necessary, simplify it before presenting it.
+
+Before finalizing a change, ask:
+
+```text
+Would a senior engineer say this is overcomplicated?
+```
+
+If the answer may be yes, simplify the implementation.
+
+### 3. Surgical Changes
+
+Touch only what is necessary. Clean up only issues caused by the current change.
+
+When editing existing code:
+
+- Do not improve adjacent code, comments, or formatting unless required by the task.
+- Do not refactor things that are not broken.
+- Match the existing style, even if another style might be preferred.
+- If unrelated dead code is noticed, mention it in the branch summary instead of deleting it.
+
+When the current changes create unused code:
+
+- Remove imports, variables, functions, or files that became unused because of the current change.
+- Do not remove pre-existing dead code unless the user explicitly asks.
+
+Every changed line should trace directly to the user's request.
+
+### 4. Goal-Driven Execution
+
+Define success criteria and verify them.
+
+Transform tasks into verifiable goals.
+
+Examples:
+
+- "Add validation" means write tests for invalid inputs, then make them pass.
+- "Fix the bug" means write or identify a test that reproduces it, then make it pass.
+- "Refactor X" means ensure relevant tests pass before and after the change.
+
+For multi-step tasks, state a brief plan before implementation:
+
+```text
+1. [Step] -> verify: [check]
+2. [Step] -> verify: [check]
+3. [Step] -> verify: [check]
+```
+
+Strong success criteria allow independent progress. Weak criteria such as "make it work" require clarification before implementation.
+
+### Behavioral Guideline Success Criteria
+
+These guidelines are working if:
+
+- diffs contain fewer unnecessary changes
+- fewer rewrites are needed due to overcomplication
+- clarifying questions come before implementation mistakes
+- each branch is easier for the user to review
+
 ## Suggested Flutter Structure
 
 Use a structure similar to:
