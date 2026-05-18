@@ -29,6 +29,35 @@ data/vocab_sample.json
 
 The Flutter app should load this file as a local asset.
 
+For the first Flutter local JSON branch, the app uses a smaller starter asset:
+
+```text
+app/assets/data/words.json
+```
+
+This starter asset intentionally uses about 10 words and keeps the fields simple
+while the app wiring is being built. It includes Japanese and Chinese meanings
+so the UI can confirm multilingual local JSON loading.
+
+## Starter Flutter Asset Fields
+
+Each object in `app/assets/data/words.json` should include:
+
+| Field | Type | Required | Description |
+|---|---:|---:|---|
+| `id` | string | yes | Unique ID for the vocabulary word |
+| `word` | string | yes | English word |
+| `ipa` | string | yes | IPA pronunciation |
+| `meaning_ja` | string | yes | Japanese meaning |
+| `meaning_zh` | string | yes | Chinese meaning |
+| `origin_summary` | string | yes | Short word origin explanation |
+| `root_or_prefix` | string | yes | Simple root or prefix explanation |
+| `example_sentence` | string | yes | English example sentence |
+| `example_sentence_ja` | string | yes | Japanese translation |
+| `example_sentence_zh` | string | yes | Chinese translation |
+| `difficulty` | string | yes | Beginner-friendly difficulty label |
+| `tags` | array | yes | Simple labels such as TOEIC or business |
+
 ## Top-Level JSON Structure
 
 The JSON file should contain an array of vocabulary entries.

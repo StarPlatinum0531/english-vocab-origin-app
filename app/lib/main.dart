@@ -1,3 +1,4 @@
+import 'package:english_vocab_origin/screens/vocabulary_list_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -15,29 +16,7 @@ class EnglishVocabOriginApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
       ),
-      home: const StarterScreen(),
-    );
-  }
-}
-
-class StarterScreen extends StatelessWidget {
-  const StarterScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              'English Vocabulary Origin App',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
-            ),
-          ),
-        ),
-      ),
+      home: const VocabularyListScreen(),
     );
   }
 }
