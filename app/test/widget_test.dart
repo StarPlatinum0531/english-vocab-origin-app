@@ -11,5 +11,6 @@ void main() {
     expect(find.text('English Vocabulary Origin App'), findsOneWidget);
     expect(find.text('require'), findsOneWidget);
     expect(find.text('provide'), findsOneWidget);
+    expect(find.textContaining('ZH:'), findsNothing);
   });
 }

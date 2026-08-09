@@ -62,7 +62,6 @@ class VocabularyWordTile extends StatelessWidget {
             Text(word.ipa, style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: 8),
             Text('JA: ${word.meaningJa}'),
-            Text('ZH: ${word.meaningZh}'),
             const SizedBox(height: 8),
             Text(word.originSummary),
             const SizedBox(height: 8),
