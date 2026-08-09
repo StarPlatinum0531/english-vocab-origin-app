@@ -1,5 +1,6 @@
 import 'package:english_vocab_origin/data/local_vocabulary_service.dart';
 import 'package:english_vocab_origin/models/vocabulary_word.dart';
+import 'package:english_vocab_origin/screens/vocabulary_detail_screen.dart';
 import 'package:flutter/material.dart';
 
 class VocabularyListScreen extends StatelessWidget {
@@ -52,28 +53,38 @@ class VocabularyWordTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(word.word, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 4),
-            Text(word.ipa, style: Theme.of(context).textTheme.bodyMedium),
-            const SizedBox(height: 8),
-            Text('JA: ${word.meaningJa}'),
-            const SizedBox(height: 8),
-            Text(word.originSummary),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                Chip(label: Text(word.difficulty)),
-                for (final tag in word.tags) Chip(label: Text(tag)),
-              ],
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => VocabularyDetailScreen(word: word),
             ),
-          ],
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(word.word, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text(word.ipa, style: Theme.of(context).textTheme.bodyMedium),
+              const SizedBox(height: 8),
+              Text('JA: ${word.meaningJa}'),
+              const SizedBox(height: 8),
+              Text(word.originSummary),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  Chip(label: Text(word.difficulty)),
+                  for (final tag in word.tags) Chip(label: Text(tag)),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

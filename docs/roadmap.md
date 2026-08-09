@@ -147,6 +147,15 @@ Build the main user-facing screens.
 
 Not started
 
+### Current Branch Progress
+
+- The vocabulary detail screen is implemented on `feature/vocabulary-detail`.
+- Vocabulary list items open the selected word's detail screen.
+- The `require` screen includes the selected Word Workshop illustration and
+  learning layout.
+- The Mini Quiz button is present, while quiz behavior remains scoped to the
+  later quiz feature branch.
+
 ---
 
 ## Phase 5: MVP QA and Polish
