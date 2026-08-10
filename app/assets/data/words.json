@@ -5,13 +5,19 @@
     "ipa": "/rɪˈkwaɪər/",
     "meaning_ja": "必要とする、要求する",
     "meaning_zh": "需要，要求",
-    "origin_summary": "From Latin requirere, meaning to seek or ask for again.",
+    "origin_summary": "Latin: requirere — to seek or ask for again",
     "root_or_prefix": "re- = again / back, quire = seek / ask",
     "example_sentence": "This job requires strong communication skills.",
     "example_sentence_ja": "この仕事は高いコミュニケーション能力を必要とします。",
     "example_sentence_zh": "这份工作需要很强的沟通能力。",
     "difficulty": "beginner-intermediate",
-    "tags": ["TOEIC", "business", "verb"]
+    "tags": ["TOEIC", "business", "verb"],
+    "core_image_ja": "何かを求めて、もう一度探しに行く",
+    "simple_explanation_ja": "何かをするために、それが必要だと言うときに使います。",
+    "memory_story_ja": "先生がリストを確認して「この授業には教科書が必要です」と言う。",
+    "illustration_asset": "assets/images/require_memory_story.png",
+    "related_words": ["requirement", "required"],
+    "common_phrase": "require approval"
   },
   {
     "id": "provide",
@@ -25,7 +31,13 @@
     "example_sentence_ja": "その会社は新入社員に研修を提供しています。",
     "example_sentence_zh": "那家公司为新员工提供培训。",
     "difficulty": "beginner-intermediate",
-    "tags": ["TOEIC", "business", "verb"]
+    "tags": ["TOEIC", "business", "verb"],
+    "core_image_ja": "先のことを見て、必要なものを前もって差し出す",
+    "simple_explanation_ja": "人に必要なものやサービスを与えるときに使います。",
+    "memory_story_ja": "会社が新入社員のために、研修と資料を前もって用意して提供する。",
+    "illustration_asset": "",
+    "related_words": ["provider", "provision"],
+    "common_phrase": "provide support"
   },
   {
     "id": "improve",
@@ -53,7 +65,13 @@
     "example_sentence_ja": "その会社はコストを削減したいと考えています。",
     "example_sentence_zh": "那家公司想降低成本。",
     "difficulty": "beginner-intermediate",
-    "tags": ["TOEIC", "business", "verb"]
+    "tags": ["TOEIC", "business", "verb"],
+    "core_image_ja": "量を後ろへ戻して、小さくする",
+    "simple_explanation_ja": "数や量、費用などを今より少なくするときに使います。",
+    "memory_story_ja": "大きなコストの山を少しずつ削って、小さくしていく。",
+    "illustration_asset": "",
+    "related_words": ["reduction", "reduced"],
+    "common_phrase": "reduce costs"
   },
   {
     "id": "increase",

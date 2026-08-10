@@ -57,6 +57,16 @@ Each object in `app/assets/data/words.json` should include:
 | `example_sentence_zh` | string | yes | Chinese translation |
 | `difficulty` | string | yes | Beginner-friendly difficulty label |
 | `tags` | array | yes | Simple labels such as TOEIC or business |
+| `core_image_ja` | string | no | Japanese phrase that describes the word's core mental image |
+| `simple_explanation_ja` | string | no | Short learner-friendly Japanese explanation |
+| `memory_story_ja` | string | no | Japanese memory story for the detail screen |
+| `illustration_asset` | string | no | Flutter asset path for an optional memory illustration |
+| `related_words` | array | no | Related English words shown on the detail screen |
+| `common_phrase` | string | no | Common phrase or collocation shown on the detail screen |
+
+The starter asset currently provides these optional detail fields for
+`require`, `provide`, and `reduce`. Other starter entries may omit them until
+their content is prepared; the Flutter model supplies safe empty defaults.
 
 ## Top-Level JSON Structure
 

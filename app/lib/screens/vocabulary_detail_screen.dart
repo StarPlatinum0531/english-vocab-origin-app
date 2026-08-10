@@ -16,7 +16,6 @@ class VocabularyDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final parts = _parseWordParts(word.rootOrPrefix);
-    final extra = _DetailContent.forWord(word);
 
     return Scaffold(
       backgroundColor: _background,
@@ -52,7 +51,7 @@ class VocabularyDetailScreen extends StatelessWidget {
                     child: _WordHeader(word: word),
                   ),
                   const SizedBox(height: 20),
-                  _WorkshopPanel(word: word, parts: parts, extra: extra),
+                  _WorkshopPanel(word: word, parts: parts),
                 ],
               ),
             ),
@@ -137,15 +136,10 @@ class _WordHeader extends StatelessWidget {
 }
 
 class _WorkshopPanel extends StatelessWidget {
-  const _WorkshopPanel({
-    required this.word,
-    required this.parts,
-    required this.extra,
-  });
+  const _WorkshopPanel({required this.word, required this.parts});
 
   final VocabularyWord word;
   final List<_WordPart> parts;
-  final _DetailContent extra;
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +174,7 @@ class _WorkshopPanel extends StatelessWidget {
                 ),
               const SizedBox(height: 10),
               Text(
-                extra.originLine ?? word.originSummary,
+                word.originSummary,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: VocabularyDetailScreen._ink,
@@ -189,20 +183,20 @@ class _WorkshopPanel extends StatelessWidget {
                   height: 1.35,
                 ),
               ),
-              if (extra.illustrationAsset != null) ...[
+              if (word.illustrationAsset.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
                   child: AspectRatio(
                     aspectRatio: 2.12,
                     child: Image.asset(
-                      extra.illustrationAsset!,
+                      word.illustrationAsset,
                       fit: BoxFit.cover,
                     ),
                   ),
                 ),
               ],
-              if (extra.memoryStoryJa.isNotEmpty) ...[
+              if (word.memoryStoryJa.isNotEmpty) ...[
                 const SizedBox(height: 9),
                 Container(
                   width: double.infinity,
@@ -237,7 +231,7 @@ class _WorkshopPanel extends StatelessWidget {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              extra.memoryStoryJa,
+                              word.memoryStoryJa,
                               style: const TextStyle(
                                 fontSize: 11,
                                 height: 1.25,
@@ -250,12 +244,15 @@ class _WorkshopPanel extends StatelessWidget {
                   ),
                 ),
               ],
-              const _SectionDivider(),
-              _LearningPoint(
-                icon: Icons.track_changes_rounded,
-                title: extra.coreImageJa,
-                body: extra.simpleExplanationJa,
-              ),
+              if (word.coreImageJa.isNotEmpty ||
+                  word.simpleExplanationJa.isNotEmpty) ...[
+                const _SectionDivider(),
+                _LearningPoint(
+                  icon: Icons.track_changes_rounded,
+                  title: word.coreImageJa,
+                  body: word.simpleExplanationJa,
+                ),
+              ],
               const _SectionDivider(),
               _LearningPoint(
                 icon: Icons.chat_bubble_rounded,
@@ -263,9 +260,10 @@ class _WorkshopPanel extends StatelessWidget {
                 body: word.exampleSentenceJa,
                 emphasizedWord: word.word,
               ),
-              if (extra.relatedWords.isNotEmpty) ...[
+              if (word.relatedWords.isNotEmpty ||
+                  word.commonPhrase.isNotEmpty) ...[
                 const _SectionDivider(),
-                _RelatedContent(extra: extra),
+                _RelatedContent(word: word),
               ],
               const SizedBox(height: 10),
               SizedBox(
@@ -462,9 +460,15 @@ class _LearningPoint extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _EmphasizedText(text: title, emphasizedWord: emphasizedWord),
-              const SizedBox(height: 3),
-              Text(body, style: const TextStyle(fontSize: 11.5, height: 1.25)),
+              if (title.isNotEmpty)
+                _EmphasizedText(text: title, emphasizedWord: emphasizedWord),
+              if (title.isNotEmpty && body.isNotEmpty)
+                const SizedBox(height: 3),
+              if (body.isNotEmpty)
+                Text(
+                  body,
+                  style: const TextStyle(fontSize: 11.5, height: 1.25),
+                ),
             ],
           ),
         ),
@@ -511,81 +515,82 @@ class _EmphasizedText extends StatelessWidget {
 }
 
 class _RelatedContent extends StatelessWidget {
-  const _RelatedContent({required this.extra});
+  const _RelatedContent({required this.word});
 
-  final _DetailContent extra;
+  final VocabularyWord word;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final relatedWords = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'RELATED WORDS',
-                style: TextStyle(
-                  color: VocabularyDetailScreen._teal,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const SizedBox(height: 5),
-              Wrap(
-                spacing: 7,
-                runSpacing: 7,
-                children: [
-                  for (final word in extra.relatedWords)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: VocabularyDetailScreen._mint,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(word),
-                    ),
-                ],
-              ),
-            ],
+        const Text(
+          'RELATED WORDS',
+          style: TextStyle(
+            color: VocabularyDetailScreen._teal,
+            fontSize: 11,
+            fontWeight: FontWeight.w900,
           ),
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'COMMON PHRASE',
-                style: TextStyle(
-                  color: VocabularyDetailScreen._coral,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const SizedBox(height: 5),
+        const SizedBox(height: 5),
+        Wrap(
+          spacing: 7,
+          runSpacing: 7,
+          children: [
+            for (final relatedWord in word.relatedWords)
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  border: Border.all(
-                    color: VocabularyDetailScreen._coral.withValues(
-                      alpha: 0.55,
-                    ),
-                  ),
+                  color: VocabularyDetailScreen._mint,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(extra.commonPhrase),
+                child: Text(relatedWord),
               ),
-            ],
+          ],
+        ),
+      ],
+    );
+    final commonPhrase = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'COMMON PHRASE',
+          style: TextStyle(
+            color: VocabularyDetailScreen._coral,
+            fontSize: 11,
+            fontWeight: FontWeight.w900,
           ),
         ),
+        const SizedBox(height: 5),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: VocabularyDetailScreen._coral.withValues(alpha: 0.55),
+            ),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(word.commonPhrase),
+        ),
+      ],
+    );
+
+    if (word.relatedWords.isEmpty) {
+      return commonPhrase;
+    }
+    if (word.commonPhrase.isEmpty) {
+      return relatedWords;
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: relatedWords),
+        const SizedBox(width: 12),
+        Expanded(child: commonPhrase),
       ],
     );
   }
@@ -629,43 +634,4 @@ String _partOfSpeech(List<String> tags) {
     (tag) => partsOfSpeech.contains(tag.toLowerCase()),
     orElse: () => 'word',
   );
-}
-
-class _DetailContent {
-  const _DetailContent({
-    required this.coreImageJa,
-    required this.simpleExplanationJa,
-    this.originLine,
-    this.memoryStoryJa = '',
-    this.illustrationAsset,
-    this.relatedWords = const [],
-    this.commonPhrase = '',
-  });
-
-  final String coreImageJa;
-  final String simpleExplanationJa;
-  final String? originLine;
-  final String memoryStoryJa;
-  final String? illustrationAsset;
-  final List<String> relatedWords;
-  final String commonPhrase;
-
-  factory _DetailContent.forWord(VocabularyWord word) {
-    if (word.id == 'require') {
-      return const _DetailContent(
-        coreImageJa: '何かを求めて、もう一度探しに行く',
-        simpleExplanationJa: '何かをするために、それが必要だと言うときに使います。',
-        originLine: 'Latin: requirere — to seek or ask for again',
-        memoryStoryJa: '先生がリストを確認して「この授業には教科書が必要です」と言う。',
-        illustrationAsset: 'assets/images/require_memory_story.png',
-        relatedWords: ['requirement', 'required'],
-        commonPhrase: 'require approval',
-      );
-    }
-
-    return _DetailContent(
-      coreImageJa: '「${word.meaningJa}」のイメージと語源をつなげよう',
-      simpleExplanationJa: '${word.word} の成り立ちを例文と一緒に覚えましょう。',
-    );
-  }
 }
